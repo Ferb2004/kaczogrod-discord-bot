@@ -28,7 +28,7 @@ class Ping(commands.Cog):
     async def ping(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
         try:
-            ping = round(self.bot.latency * 1000)  # Mnożywy * 1000, żeby wynik był w ms
+            ping = round(self.bot.latency * 1000)  # Mnożymy * 1000, żeby wynik był w ms
             await interaction.followup.send(embed=ping_embed(ping))
         except Exception as e:
             logger.exception("Nieoczekiwany błąd.")
