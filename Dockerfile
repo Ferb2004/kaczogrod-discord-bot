@@ -15,7 +15,7 @@ RUN uv sync --frozen --no-install-project --no-dev
 COPY . .
 RUN uv sync --frozen --no-dev
 
-FROM mwader/static-ffmpeg:9.0.3 AS ffmpeg
+FROM mwader/static-ffmpeg:9.0.2 AS ffmpeg
 
 FROM python:3.15.3-slim-trixie AS production
 
