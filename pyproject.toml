@@ -1,24 +1,25 @@
 [project]
 name = "kaczogrod-bot"
-version = "3.0"
+version = "4.0"
 description = "Discord bot napisany w pythonie."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "aiohttp==3.14.5",
-    "asyncpg==0.32.0",
-    "cryptography==50.0.2",
-    "davey==0.1.7",
+    "colorama>=0.4.6",
+    "cryptography==51.0.1",
+    "davey~=0.1.7", # przy wyższych wersjach niż 0.1.7 puszczanie muzyki nie działa https://github.com/Rapptz/discord.py/issues/10549 https://github.com/Rapptz/discord.py/pull/10548
     "discord-py==2.7.1",
     "feedparser==6.0.14",
-    "mcstatus==14.2.0",
+    "mcstatus==15.0.2",
+    "psycopg[binary]>=3.3.11",
     "pynacl==1.6.2",
-    "python-dotenv==1.2.4",
+    "python-dotenv==1.2.5",
     "spotifyscraper>=3.9.2",
-    "spotipy==2.26.0",
+    "spotipy==2.26.1",
     "yoyo-migrations==9.0.0",
-    "yt-dlp==2026.10.26",
-    "ytmusicapi>=1.12.3",
+    "yt-dlp[default]==2026.12.12",
+    "ytmusicapi==1.12.5",
 ]
 
 [dependency-groups]
@@ -26,5 +27,5 @@ dev = [
     "pyright==1.1.414",
     "pytest==9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff==0.17.3",
+    "ruff==0.17.8",
 ]

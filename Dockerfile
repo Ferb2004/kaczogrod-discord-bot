@@ -1,6 +1,6 @@
-FROM python:3.14.8-bookworm AS builder
+FROM python:3.15.3-bookworm AS builder
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ RUN uv sync --frozen --no-dev
 
 FROM mwader/static-ffmpeg:9.0.2 AS ffmpeg
 
-FROM python:3.14.7-slim-trixie AS production
+FROM python:3.15.3-slim-trixie AS production
 
 RUN apt-get update && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libopus0=1.5.2-2 \
@@ -36,6 +36,9 @@ COPY --from=builder --chown=app:app /app /app
 
 COPY --from=ffmpeg /ffmpeg /usr/local/bin/ffmpeg
 COPY --from=ffmpeg /ffprobe /usr/local/bin/ffprobe
+
+# Deno jest runtime Javascriptu wykorzystywane przez ytdlp do wyszukiwań z np. Youtube
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
 
 RUN mkdir -p /app/data /app/logs && chown -R app:app /app/data /app/logs
 
